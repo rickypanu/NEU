@@ -2,8 +2,20 @@
 
 Classifies steel surface images into six defect types, using TensorFlow transfer learning (MobileNetV2) served with FastAPI.
 
+**Live demo:** https://neu-4wdk.onrender.com
+
+## Features
+- Drag and drop image upload with preview
+- Predicted defect with scores for all six classes
+- TensorFlow Lite inference, so the server does not need full TensorFlow
+
 ## Dataset
 NEU surface defect database. Classes: crazing, inclusion, patches, pitted surface, rolled-in scale, scratches.
+
+## Approach
+- MobileNetV2 pretrained on ImageNet, with a new six-class output layer.
+- 80/20 train/validation split of the training folder; the dataset's validation folder was kept as the test set.
+- Checked for exact duplicate images between training and test sets (none found).
 
 ## Results (360 test images)
 | Model | Size | Median inference (Colab CPU) | Accuracy |
@@ -13,7 +25,7 @@ NEU surface defect database. Classes: crazing, inclusion, patches, pitted surfac
 
 The float model is deployed because it was faster and small enough for a server.
 
-## Run
+## Run locally
     pip install -r requirements.txt
     python -m uvicorn main:app --reload
 

@@ -1,7 +1,7 @@
 import io
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse
 from PIL import Image
 from ai_edge_litert.interpreter import Interpreter
 
@@ -15,24 +15,9 @@ inp = model.get_input_details()[0]["index"]
 out = model.get_output_details()[0]["index"]
 app = FastAPI(title="Steel Defect Classifier")
 
-@app.get("/", response_class=HTMLResponse)
+@app.get("/", include_in_schema=False)
 def home():
-    return """<meta name="viewport" content="width=device-width">
-    <body style="font-family:system-ui;max-width:500px;margin:40px auto;padding:16px">
-    <h2>Steel Surface Defect Classifier</h2>
-    <input type="file" id="f" accept="image/*">
-    <p><img id="img" width="200"></p><h3 id="r"></h3>
-    <script>
-    f.onchange = async () => {
-      if (!f.files[0]) return;
-      img.src = URL.createObjectURL(f.files[0]);
-      r.textContent = "Checking...";
-      const body = new FormData(); body.append("file", f.files[0]);
-      const res = await fetch("/predict", {method: "POST", body});
-      const d = await res.json();
-      r.textContent = res.ok ? d.defect + " (score " + d.score + ")" : d.detail;
-    };
-    </script>"""
+    return FileResponse("index.html")
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
@@ -45,4 +30,5 @@ async def predict(file: UploadFile = File(...)):
     model.invoke()
     p = model.get_tensor(out)[0]
     i = int(p.argmax())
-    return {"defect": CLASSES[i], "score": round(float(p[i]), 3)}
+        return {"defect": CLASSES[i],
+            "scores": {c: float(v) for c, v in zip(CLASSES, p)}}
