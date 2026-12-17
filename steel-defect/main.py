@@ -30,5 +30,5 @@ async def predict(file: UploadFile = File(...)):
     model.invoke()
     p = model.get_tensor(out)[0]
     i = int(p.argmax())
-        return {"defect": CLASSES[i],
-            "scores": {c: float(v) for c, v in zip(CLASSES, p)}}
+    return {"defect": CLASSES[i],
+        "scores": {c: float(v) for c, v in zip(CLASSES, p)}}
