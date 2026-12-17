@@ -2,7 +2,8 @@
 
 Classifies steel surface images into six defect types, using TensorFlow transfer learning (MobileNetV2) served with FastAPI.
 
-**Live demo:** https://neu-4wdk.onrender.com
+**Live demo:** https://neu-4wdk.onrender.com  
+**Training notebook:** [Google Colab](https://colab.research.google.com/drive/1kc8z3jA4CS6t7OjVri5E1HYhwfI4uyNF)
 
 ## Features
 - Drag and drop image upload with preview
@@ -10,7 +11,7 @@ Classifies steel surface images into six defect types, using TensorFlow transfer
 - TensorFlow Lite inference, so the server does not need full TensorFlow
 
 ## Dataset
-NEU surface defect database. Classes: crazing, inclusion, patches, pitted surface, rolled-in scale, scratches.
+[NEU surface defect database](https://www.kaggle.com/datasets/kaustubhdikshit/neu-surface-defect-database) (Kaggle copy). Classes: crazing, inclusion, patches, pitted surface, rolled-in scale, scratches.
 
 ## Approach
 - MobileNetV2 pretrained on ImageNet, with a new six-class output layer.
