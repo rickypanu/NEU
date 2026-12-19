@@ -33,3 +33,7 @@ The float model is deployed because it was faster and small enough for a server.
 ## Limitations
 - NEU is a clean, controlled dataset, so accuracy on real factory images is likely to be lower.
 - There is no "no defect" class: any image is assigned one of the six defects.
+
+## Tests
+    pip install -r requirements-dev.txt
+    python -m pytest
